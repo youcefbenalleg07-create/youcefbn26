@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>حاسبة المعدل الجامعي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --main:#2563eb;
+  --bg:#f1f5f9;
+  --card:#ffffff;
+  --success:#16a34a;
+  --danger:#dc2626;
+  --text:#0f172a;
+}
+
+body{
+  font-family:'Cairo',sans-serif;
+  direction:rtl;
+  background:var(--bg);
+  margin:0;
+  padding:20px;
+  color:var(--text);
+}
+
+.container{max-width:900px;margin:auto;}
+header{text-align:center;margin-bottom:30px;}
+header h1{color:var(--main);margin-bottom:5px;}
+header p{color:#475569}
+
+.ue{background:var(--card);border-radius:18px;padding:20px;margin-bottom:25px;box-shadow:0 10px 25px rgba(0,0,0,.08);}
+.ue h3{margin-top:0;color:var(--main);border-bottom:2px solid #e5e7eb;padding-bottom:8px;}
+.subject{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:12px;margin-top:10px;background:#f8fafc;border-radius:12px;}
+.subject strong{grid-column:1 / -1;}
+input{width:80px;padding:8px;border-radius:8px;border:1px solid #cbd5f5;text-align:center;font-size:15px;}
+.info{grid-column:1 / -1;font-weight:600;margin-top:5px;}
+.pass{color:var(--success);}
+.fail{color:var(--danger);}
+.ueavg{margin-top:15px;padding:10px;background:#eef2ff;border-radius:10px;font-weight:700;}
+button{width:100%;padding:15px;font-size:18px;margin-top:20px;background:linear-gradient(135deg,#2563eb,#1e40af);color:white;border:none;border-radius:18px;cursor:pointer;box-shadow:0 8px 20px rgba(37,99,235,.4);}
+button:hover{opacity:.95;}
+.result{margin-top:25px;padding:20px;background:var(--card);border-radius:18px;box-shadow:0 10px 25px rgba(0,0,0,.08);text-align:center;font-size:20px;font-weight:700;}
+#ratra{margin-top:15px;font-size:22px;font-weight:700;color:#f59e0b;animation: shake 0.8s infinite;display:none;}
+@keyframes shake {0% { transform: rotate(0deg);}25% { transform: rotate(3deg);}50% { transform: rotate(-3deg);}75% { transform: rotate(3deg);}100% { transform: rotate(0deg);}}
+</style>
+</head>
+
+<body>
+<div class="container">
+<header>
+  <h1>📊 حاسبة المعدل الجامعي</h1>
+  <p>جامعة — مجموعة 9</p>
+</header>
+
+<!-- UE1: الإنجليزية -->
+<div class="ue">
+<h3>UE1 — اللغة الإنجليزية</h3>
+<div class="subject">
+<strong>إنجليزية (امتحان 100% – معامل 1)</strong>
+<input class="exam" placeholder="امتحان">
+<input type="hidden" class="coef" value="1">
+<div class="info"></div>
+</div>
+<div class="ueavg"></div>
+</div>
+
+<!-- UE2: قانون الشركات -->
+<div class="ue">
+<h3>UE2 — قانون الشركات</h3>
+<div class="subject">
+<strong>قانون الشركات (امتحان 100% – معامل 2)</strong>
+<input class="exam" placeholder="امتحان">
+<input type="hidden" class="coef" value="2">
+<div class="info"></div>
+</div>
+<div class="ueavg"></div>
+</div>
+
+<!-- UE3: التسيير والاستقصاء -->
+<div class="ue">
+<h3>UE3 — التسيير والاستقصاء</h3>
+<div class="subject">
+<strong>تسيير مالي (2)</strong>
+<input class="cours" placeholder="Cours">
+<input class="td" placeholder="TD">
+<input type="hidden" class="coef" value="2">
+<div class="info"></div>
+</div>
+<div class="subject">
+<strong>تقنيات استقصاء (2)</strong>
+<input class="cours" placeholder="Cours">
+<input class="td" placeholder="TD">
+<input type="hidden" class="coef" value="2">
+<div class="info"></div>
+</div>
+<div class="ueavg"></div>
+</div>
+
+<!-- UE4: المحاسبة -->
+<div class="ue">
+<h3>UE4 — وحدة المحاسبة</h3>
+<div class="subject">
+<strong>جباية (2)</strong>
+<input class="cours" placeholder="Cours">
+<input class="td" placeholder="TD">
+<input type="hidden" class="coef" value="2">
+<div class="info"></div>
+</div>
+<div class="subject">
+<strong>نظرية المحاسبة (2)</strong>
+<input class="cours" placeholder="Cours">
+<input class="td" placeholder="TD">
+<input type="hidden" class="coef" value="2">
+<div class="info"></div>
+</div>
+<div class="subject">
+<strong>محاسبة الشركات (2)</strong>
+<input class="cours" placeholder="Cours">
+<input class="td" placeholder="TD">
+<input type="hidden" class="coef" value="2">
+<div class="info"></div>
+</div>
+<div class="subject">
+<strong>محاسبة مالية معمقة (3)</strong>
+<input class="cours" placeholder="Cours">
+<input class="td" placeholder="TD">
+<input type="hidden" class="coef" value="3">
+<div class="info"></div>
+</div>
+<div class="ueavg"></div>
+</div>
+
+<button onclick="calc()">احسب النتائج</button>
+
+<div class="result" id="res"></div>
+<div id="ratra">📢 راطراباج يرحب بكم!</div>
+
+</div>
+
+<script>
+function calc(){
+  let total=0,totalCoef=0,credits=0;
+  document.querySelectorAll('.ue').forEach(ue=>{
+    let ueSum=0,ueCoef=0;
+    ue.querySelectorAll('.subject').forEach(sub=>{
+      let coef=+sub.querySelector('.coef').value;
+      let exam=sub.querySelector('.exam');
+      let cours=sub.querySelector('.cours');
+      let td=sub.querySelector('.td');
+      let avg=0;
+      if(exam){ avg=+exam.value||0; }
+      else{ avg=(+cours.value||0)*0.6+(+td.value||0)*0.4; }
+      let info=sub.querySelector('.info');
+      if(avg>=10){ info.innerHTML=`✔ المعدل ${avg.toFixed(2)} — رصيد ${coef}`; info.className="info pass"; credits+=coef; }
+      else{ info.innerHTML=`✖ المعدل ${avg.toFixed(2)} — رصيد 0`; info.className="info fail"; }
+      ueSum+=avg*coef; ueCoef+=coef; total+=avg*coef; totalCoef+=coef;
+    });
+    ue.querySelector('.ueavg').innerHTML=`📘 معدل الوحدة: ${(ueSum/ueCoef).toFixed(2)}`;
+  });
+  let final=(total/totalCoef).toFixed(2);
+  let status=final>=10?"ناجح ✅":"راسب ❌";
+  document.getElementById("res").innerHTML=`📊 المعدل العام: ${final}<br>🎓 الحالة: ${status}<br>📚 مجموع الأرصدة: ${credits}`;
+
+  // عرض رسالة راطراباج عند الرسوب
+  let ratra=document.getElementById("ratra");
+  if(final<10){ ratra.style.display="block"; }
+  else{ ratra.style.display="none"; }
+}
+</script>
+</body>
+</html>
